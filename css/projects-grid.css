@@ -1,0 +1,42 @@
+/* Project showcase: light theme, so the page keeps its dark/light section rhythm
+   (home dark, about light, services dark, works LIGHT, contact dark) */
+#portfolio{position:relative;padding:10px 0 70px;background:transparent}
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;max-width:1180px;margin:0 auto;padding:0 22px}
+.proj-card{--accent:#14b8a6;--accent-dark:color-mix(in srgb,var(--accent) 72%,#000);position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;
+ background:#fff;border:1px solid #e6eaee;box-shadow:0 18px 40px -26px rgba(15,23,42,.35);
+ transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,border-color .35s;opacity:0;animation:projIn .7s forwards}
+.proj-card:nth-child(2){animation-delay:.08s}.proj-card:nth-child(3){animation-delay:.16s}.proj-card:nth-child(4){animation-delay:.24s}.proj-card:nth-child(5){animation-delay:.32s}
+@keyframes projIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.proj-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,var(--accent),transparent);z-index:3}
+.proj-card:hover{transform:translateY(-8px);border-color:var(--accent);box-shadow:0 30px 60px -26px var(--accent)}
+.proj-card.featured{grid-column:1/-1;flex-direction:row}
+.proj-poster{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0a0c0e}
+.proj-card.featured .proj-poster{flex:1.25;aspect-ratio:auto;min-height:340px}
+.proj-poster img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.proj-card:hover .proj-poster img{transform:scale(1.06)}
+.proj-poster::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;background:linear-gradient(transparent,rgba(10,12,14,.7));pointer-events:none}
+.proj-tag{position:absolute;left:16px;bottom:14px;z-index:2;font-size:1.15rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#0a0c0e;background:var(--accent);padding:5px 12px;border-radius:30px}
+.proj-body{padding:24px 26px 26px;display:flex;flex-direction:column;gap:14px;flex:1;text-align:left}
+.proj-card.featured .proj-body{flex:1;justify-content:center;padding:34px 38px}
+.proj-body h3{margin:0;font-size:2.5rem;line-height:1.2;color:#0f172a !important}
+.proj-card.featured .proj-body h3{font-size:3.2rem}
+.proj-body p{margin:0;font-size:1.55rem;line-height:1.6;color:#475569 !important}
+.proj-stats{display:flex;flex-wrap:wrap;gap:10px}
+.proj-stats div{padding:8px 14px;border-radius:12px;background:#f6f8fa;border:1px solid #e5e9ed}
+.proj-stats b{display:block;font-size:2rem;line-height:1.1;color:var(--accent-dark)}
+.proj-stats small{font-size:1.1rem;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
+.proj-stack{display:flex;flex-wrap:wrap;gap:7px}
+.proj-stack span{font-size:1.2rem;padding:4px 11px;border-radius:30px;color:#334155;border:1px solid #dbe1e6;background:#f8fafc}
+.proj-links{margin-top:auto;padding-top:6px;display:flex;flex-wrap:wrap;gap:12px}
+.proj-links a{font-size:1.4rem;font-weight:600;color:#fff;background:var(--accent-dark);padding:9px 18px;border-radius:30px;border:1px solid var(--accent-dark);transition:transform .2s,filter .2s}
+.proj-links a:hover{transform:translateY(-2px);filter:brightness(1.1);color:#fff}
+.proj-links a.ghost{background:transparent;color:var(--accent-dark)}
+.proj-links a.ghost:hover{color:var(--accent-dark)}
+.proj-body h3,.proj-body p,.proj-stats b,.proj-stats small,.proj-stack span,.proj-links a,.proj-tag{font-family:"Helvetica Neue",Arial,sans-serif !important}
+.proj-more{text-align:center;margin-top:44px}
+.proj-all{display:inline-flex;align-items:center;gap:12px;font-size:1.6rem;font-weight:700;color:#fff;padding:15px 34px;border-radius:40px;background:#111;border:1px solid #111;box-shadow:0 16px 34px -18px rgba(0,0,0,.6);transition:transform .25s,box-shadow .25s,background .25s;font-family:"Helvetica Neue",Arial,sans-serif}
+.proj-all span{display:inline-block;transition:transform .25s}
+.proj-all:hover{transform:translateY(-3px);background:#14b8a6;border-color:#14b8a6;color:#fff;box-shadow:0 22px 40px -16px rgba(20,184,166,.8)}
+.proj-all:hover span{transform:translateX(6px)}
+@media(max-width:900px){.proj-grid{grid-template-columns:1fr}.proj-card.featured{flex-direction:column}.proj-card.featured .proj-poster{min-height:0;aspect-ratio:16/9}.proj-card.featured .proj-body{padding:24px 26px}}
+@media (prefers-reduced-motion:reduce){.proj-card{animation:none;opacity:1}}
