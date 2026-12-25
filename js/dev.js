@@ -16,9 +16,9 @@
     var ROLES = {
         devrel: { label: 'Developer Advocate', resume: 'devresume.pdf',
             lines: ['I turn open-source repos into communities.', '10K+ GitHub stars in under a year. No paid marketing.', 'Docs, sample apps, launches, contributors.'] },
-        fde: { label: 'Forward Deployed Engineer', resume: 'resume.pdf',
+        fde: { label: 'Forward Deployed Engineer', resume: 'fderesume.pdf',
             lines: ['I get products working inside customer stacks.', 'Scope it, integrate it, ship it, support it.', 'Flowbird and Zurich, onboarded end to end.'] },
-        eng: { label: 'AI / Software Engineer', resume: 'resume.pdf',
+        eng: { label: 'AI / Software Engineer', resume: 'engresume.pdf',
             lines: ['I build LLM agents and measure whether they work.', 'Tree-search agents, GPU pipelines, guardrails.', 'Research to production, with tests.'] }
     };
     var role = 'devrel', typeTimer = null;
@@ -186,6 +186,8 @@
         ['Navigate', 'Projects', 'portfolio', function () { go('#works'); }],
         ['Navigate', 'Contact', '', function () { go('#contact'); }],
         ['Resume', 'Open Developer Advocate resume', 'PDF', function () { open('devresume.pdf', '_blank'); }],
+        ['Resume', 'Open Forward Deployed Engineer resume', 'PDF', function () { open('fderesume.pdf', '_blank'); }],
+        ['Resume', 'Open AI / Software Engineer resume', 'PDF', function () { open('engresume.pdf', '_blank'); }],
         ['Resume', 'Open general resume', 'PDF', function () { open('resume.pdf', '_blank'); }],
         ['Resume', 'Open product resume', 'PDF', function () { open('tpmresume.pdf', '_blank'); }],
         ['View as', 'Developer Advocate', '', function () { setRole('devrel'); go('#home'); }],
