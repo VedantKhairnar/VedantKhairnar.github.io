@@ -44,7 +44,7 @@
                     return `
                         <div class="term-skills">
                             <strong>Technical Skills:</strong><br>
-                            [████████████████████] JavaScript            <br>
+                            [████████████████████] JavaScript/TypeScript<br>
                             [███████████████████ ] Python<br>
                             [███████████████████ ] React/Node.js<br>
                             [██████████████████  ] Cloud (AWS/Azure)<br>
