@@ -46,12 +46,46 @@
         var a = $('#dv-resume'); if (a) a.setAttribute('href', ROLES[r].resume);
         type(ROLES[r].lines);
         try { localStorage.setItem('dv-role', r); } catch (e) {}
-        if (!quiet) toast('Viewing as ' + ROLES[r].label);
+        if (!quiet) { toast('Viewing as ' + ROLES[r].label); if (impactDone) typeLede(0); }
     }
     $$('.dv-roles button').forEach(function (b) { b.addEventListener('click', function () { setRole(b.dataset.role); }); });
     var q = (location.search.match(/[?&]role=(devrel|fde|eng)/) || [])[1];
     var saved = null; try { saved = localStorage.getItem('dv-role'); } catch (e) {}
     setRole(q || saved || 'devrel', true);
+
+    /* ---------- typewriter for the impact heading and intro line ---------- */
+    function typeInto(el, full, speed, done) {
+        if (!el) return;
+        clearTimeout(el._tw);
+        if (reduce) { el.textContent = full; if (done) done(); return; }
+        el.classList.add('dv-typing'); el.textContent = '';
+        var i = 0;
+        (function step() {
+            el.textContent = full.slice(0, ++i);
+            if (i < full.length) el._tw = setTimeout(step, speed);
+            else { el.classList.toggle('dv-typing', false); if (done) done(); }
+        })();
+    }
+    var impactH = $('#impact .dv-h2'), impactFull = impactH ? impactH.textContent : '', impactDone = false;
+    function typeLede(delay) {
+        var el = $('.dv-role-copy[data-r="' + role + '"]');
+        if (!el) return;
+        if (!el._full) el._full = el.textContent.trim();
+        setTimeout(function () { typeInto(el, el._full, 14); }, delay || 0);
+    }
+    function typeImpact() {
+        if (impactDone || !impactH) return;
+        impactDone = true;
+        typeInto(impactH, impactFull, 55, function () { typeLede(120); });
+    }
+    if (impactH && 'IntersectionObserver' in window && !reduce) {
+        $$('.dv-role-copy').forEach(function (e) { e._full = e.textContent.trim(); e.textContent = '\u00a0'; });
+        impactH.textContent = '\u00a0';
+        var ti = new IntersectionObserver(function (es) {
+            if (es[0].isIntersecting) { typeImpact(); ti.disconnect(); }
+        }, { threshold: 0.4 });
+        ti.observe(impactH);
+    }
 
     /* ---------- scroll progress + active nav + reveal ---------- */
     var bar = $('#dv-progress'), links = $$('#dv-nav a'), secs = links.map(function (a) { return $('#' + a.dataset.s); });

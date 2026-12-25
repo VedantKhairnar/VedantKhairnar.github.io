@@ -104,3 +104,8 @@ body[data-role="devrel"] .dv-role-copy[data-r="devrel"],body[data-role="fde"] .d
 #dv-toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);opacity:0;z-index:6000;padding:12px 20px;border-radius:30px;background:#fff;color:#07090d;font:600 14px var(--dv-f);transition:all .3s;pointer-events:none}
 #dv-toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){.dv-aurora,.dv-aurora i,.dv-pulse{animation:none}.dv-rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* typewriter caret and stable height while typing */
+.dv-typing::after{content:"";display:inline-block;width:.09em;height:.95em;margin-left:.06em;vertical-align:-.1em;background:var(--dv-a);animation:dvBlink 1s steps(1) infinite}
+.dv-lede{min-height:5.6em}
+.dv-h2{min-height:1.1em}
