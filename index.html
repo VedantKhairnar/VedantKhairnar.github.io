@@ -107,7 +107,7 @@
         <a href="#services" data-s="services">Experience</a>
         <a href="#works" data-s="works">Projects</a>
         <a href="#contact" data-s="contact">Contact</a>
-        <button class="dv-k" id="dv-open-pal" type="button" aria-label="Open command palette">Search <kbd>&#8984;K</kbd></button>
+        <button class="dv-k" id="dv-mode" type="button" aria-pressed="false" title="Switch hero background">Background: Classic</button>
     </nav>
 
 
@@ -126,6 +126,30 @@
             title="Toggle Background Music">
         🎵
     </button>
+
+    <!-- Hand Gesture Control Toggle -->
+    <button id="gesture-toggle" style="position: fixed; top: 70px; right: 20px; z-index: 1000; 
+                                      background: rgba(0,0,0,0.7); color: white; 
+                                      border: 2px solid rgba(255,255,255,0.8); 
+                                      padding: 10px; border-radius: 50%; cursor: pointer;
+                                      box-shadow: 0 2px 8px rgba(0,0,0,0.3);"
+            title="Toggle Hand Gesture Control">
+        🤚
+    </button>
+
+    <!-- Animation Cycle Toggle -->
+    <button id="animation-toggle" style="position: fixed; top: 120px; right: 20px; z-index: 1000; 
+                                        background: rgba(0,0,0,0.7); color: white; 
+                                        border: 2px solid rgba(255,255,255,0.8); 
+                                        padding: 10px; border-radius: 50%; cursor: pointer;
+                                        box-shadow: 0 2px 8px rgba(0,0,0,0.3);"
+            title="Cycle Entry Animation">
+        🎬
+    </button>
+
+    <!-- Camera video element (hidden) -->
+    <video id="gesture-camera" style="display: none;"></video>
+
 
     <section id="home" class="s-home target-section">
         <div class="shadow-overlay" id="wave">
@@ -1405,6 +1429,14 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.3/dist/aos.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.96.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.96.0/examples/js/renderers/CanvasRenderer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.96.0/examples/js/renderers/Projector.js"></script>
+    <!-- MediaPipe Hands for gesture recognition -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+    <script src="js/gesture-control.js"></script>
     <script src="js/main.js"></script>
     <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
     <script src='https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.3.5/js/swiper.min.js'></script>
@@ -1415,7 +1447,11 @@
         document.addEventListener('DOMContentLoaded', function() {
             const audio = document.getElementById('background-music');
             const toggleButton = document.getElementById('music-toggle');
+            const gestureToggle = document.getElementById('gesture-toggle');
+            const animationToggle = document.getElementById('animation-toggle');
+            const gestureStatus = document.getElementById('gesture-status');
             let isPlaying = false;
+            let gestureActive = false;
             
             // Show the toggle button
             toggleButton.style.display = 'block';
@@ -1442,12 +1478,84 @@
             // Add click event to toggle button
             toggleButton.addEventListener('click', toggleMusic);
             
+            // Gesture control toggle
+            gestureToggle.addEventListener('click', function() {
+                if (!window.GestureControl) {
+                    console.error('GestureControl module not loaded');
+                    return;
+                }
+                
+                gestureActive = !gestureActive;
+                
+                if (gestureActive) {
+                    gestureToggle.style.background = 'rgba(76, 175, 80, 0.9)';
+                    gestureToggle.textContent = '✋';
+                    gestureToggle.title = 'Disable Hand Gesture Control';
+                    
+                    // Start gesture tracking
+                    window.GestureControl.toggle();
+                    
+                    // Enable gesture mode in animation
+                    if (window.toggleGestureMode) {
+                        window.toggleGestureMode(true);
+                    }
+                } else {
+                    gestureToggle.style.background = 'rgba(0,0,0,0.7)';
+                    gestureToggle.textContent = '🤚';
+                    gestureToggle.title = 'Enable Hand Gesture Control';
+                    
+                    // Stop gesture tracking
+                    window.GestureControl.toggle();
+                    
+                    // Disable gesture mode in animation
+                    if (window.toggleGestureMode) {
+                        window.toggleGestureMode(false);
+                    }
+                }
+            });
+            
+            // Animation cycle toggle
+            animationToggle.addEventListener('click', function() {
+                if (window.cycleAnimation) {
+                    const newAnimation = window.cycleAnimation();
+                    
+                    // Visual feedback
+                    animationToggle.style.background = 'rgba(76, 175, 80, 0.9)';
+                    animationToggle.style.transform = 'rotate(360deg)';
+                    animationToggle.style.transition = 'transform 0.5s, background 0.3s';
+                    
+                    // Show animation name briefly
+                    const animationNames = {
+                        'convergence': '🎆 Convergence',
+                        'spiral-center': '🌪️ Spiral Center',
+                        'spiral': '🌀 Spiral Galaxy',
+                        'rain': '🌧️ Rain',
+                        'wave': '🌊 Wave',
+                        'ripple': '💫 Ripple',
+                        'zoom': '🔭 Zoom'
+                    };
+                    
+                    animationToggle.title = `Current: ${animationNames[newAnimation]}`;
+                    
+                    // Reset style after animation
+                    setTimeout(function() {
+                        animationToggle.style.background = 'rgba(0,0,0,0.7)';
+                        animationToggle.style.transform = 'rotate(0deg)';
+                    }, 500);
+                    
+                    console.log('Switched to:', newAnimation);
+                }
+            });
+            
             // Optional: Auto-play after user interaction (more respectful)
             // Uncomment the next line if you want music to start after first click anywhere
             // document.addEventListener('click', () => { if (!isPlaying) toggleMusic(); }, { once: true });
         });
     </script>
     
+    <!-- Scroll Particles System -->
+    <script src="js/scroll-particles.js"></script>
+
     <!-- Terminal Easter Egg -->
     <script src="js/terminal.js"></script>
     <script src="js/dev.js?v=1"></script>

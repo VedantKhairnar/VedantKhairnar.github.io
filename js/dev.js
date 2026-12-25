@@ -128,6 +128,19 @@
         }).catch(function () {});
     }
 
+    /* ---------- background mode: classic (original particles) vs aurora ---------- */
+    var modeBtn = $('#dv-mode');
+    function setMode(m, quiet) {
+        body.classList.toggle('mode-aurora', m === 'aurora');
+        if (modeBtn) { modeBtn.textContent = 'Background: ' + (m === 'aurora' ? 'Aurora' : 'Classic'); modeBtn.setAttribute('aria-pressed', m === 'aurora'); }
+        try { localStorage.setItem('dv-mode', m); } catch (e) {}
+        window.dispatchEvent(new Event('resize'));
+        if (!quiet) toast(m === 'aurora' ? 'Aurora background' : 'Classic particle background');
+    }
+    var qm = (location.search.match(/[?&]mode=(aurora|classic)/) || [])[1], sm = null; try { sm = localStorage.getItem('dv-mode'); } catch (e) {}
+    setMode(qm || sm || 'classic', true);
+    if (modeBtn) modeBtn.addEventListener('click', function () { setMode(body.classList.contains('mode-aurora') ? 'classic' : 'aurora'); });
+
     /* ---------- command palette ---------- */
     var pal = $('#dv-pal'), pin = $('#dv-pin'), plist = $('#dv-plist'), items = [], sel = 0;
     function go(id) { var e = $(id); if (e) e.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
@@ -150,6 +163,7 @@
             var m = 'vk6145@rit.edu';
             (navigator.clipboard ? navigator.clipboard.writeText(m) : Promise.reject()).then(function () { toast('Email copied'); }, function () { location.href = 'mailto:' + m; });
         }],
+        ['Fun', 'Switch background (classic / aurora)', '', function () { if (modeBtn) modeBtn.click(); }],
         ['Fun', 'Open the terminal', 'ctrl + `', function () { if (window.Terminal) window.Terminal.open(); }],
         ['Fun', 'Toggle background music', '', function () { var b = $('#music-toggle'); if (b) b.click(); }]
     ];
@@ -166,7 +180,6 @@
     function openPal() { pal.classList.add('open'); pin.value = ''; sel = 0; render(); setTimeout(function () { pin.focus(); }, 10); }
     function closePal() { pal.classList.remove('open'); }
     function run(i) { var c = items[i]; if (!c) return; closePal(); setTimeout(c[3], 30); }
-    $('#dv-open-pal').addEventListener('click', openPal);
     pal.addEventListener('mousedown', function (e) { if (e.target === pal) closePal(); });
     plist.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) run(+b.dataset.i); });
     pin.addEventListener('input', function () { sel = 0; render(); });

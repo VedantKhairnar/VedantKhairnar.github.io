@@ -447,7 +447,7 @@
     (function () {
         Preloader();
         PageTrack();
-        // Animation(); // hero particle animation disabled
+        Animation();
         SmoothScroll();
         AOSStart();
     })();
