@@ -87,6 +87,7 @@
     <link rel="stylesheet" href="./css/project/animate.css">
     <link rel="stylesheet" href="./css/project/Projectsstyle.css">
     <link rel="stylesheet" href="./css/projects-grid.css?v=6">
+    <link rel="stylesheet" href="./css/dev.css?v=1">
     <!-- Latest compiled and minified CSS -->
     <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous"> -->
     <link
@@ -96,7 +97,19 @@
 
 </head>
 
-<body id="top">
+<body id="top" data-role="devrel">
+
+    <div id="dv-progress"></div>
+    <nav id="dv-nav" aria-label="Primary">
+        <a href="#home" data-s="home">Home</a>
+        <a href="#impact" data-s="impact">Impact</a>
+        <a href="#about" data-s="about">About</a>
+        <a href="#services" data-s="services">Experience</a>
+        <a href="#works" data-s="works">Projects</a>
+        <a href="#contact" data-s="contact">Contact</a>
+        <button class="dv-k" id="dv-open-pal" type="button" aria-label="Open command palette">Search <kbd>&#8984;K</kbd></button>
+    </nav>
+
 
     <!-- Modern audio implementation with user controls -->
     <audio id="background-music" loop preload="metadata" style="display: none;">
@@ -114,41 +127,94 @@
         🎵
     </button>
 
-    <!-- Hand Gesture Control Toggle -->
-    <button id="gesture-toggle" style="position: fixed; top: 70px; right: 20px; z-index: 1000; 
-                                      background: rgba(0,0,0,0.7); color: white; 
-                                      border: 2px solid rgba(255,255,255,0.8); 
-                                      padding: 10px; border-radius: 50%; cursor: pointer;
-                                      box-shadow: 0 2px 8px rgba(0,0,0,0.3);"
-            title="Toggle Hand Gesture Control">
-        🤚
-    </button>
-
-    <!-- Animation Cycle Toggle -->
-    <button id="animation-toggle" style="position: fixed; top: 120px; right: 20px; z-index: 1000; 
-                                        background: rgba(0,0,0,0.7); color: white; 
-                                        border: 2px solid rgba(255,255,255,0.8); 
-                                        padding: 10px; border-radius: 50%; cursor: pointer;
-                                        box-shadow: 0 2px 8px rgba(0,0,0,0.3);"
-            title="Cycle Entry Animation">
-        🎬
-    </button>
-
-    <!-- Camera video element (hidden) -->
-    <video id="gesture-camera" style="display: none;"></video>
-
     <section id="home" class="s-home target-section">
-        <div class="shadow-overlay" id="wave"></div>
+        <div class="shadow-overlay" id="wave">
+            <div class="dv-aurora"><i></i><i></i><i></i></div>
+            <div class="dv-grid"></div>
+            <div class="dv-spot"></div>
+            <div class="dv-grain"></div>
+        </div>
         <div class="home-content">
             <div class="row home-content__main">
                 <h1>Vedant Khairnar</h1>
                 <p>🥑 Developer Avocado | Spreading Good Vibes & Code</p>
+                <div class="dv-hero-extra">
+                    <div class="dv-type" id="dv-type" aria-live="polite"></div>
+                    <div class="dv-roles" role="group" aria-label="View the site as">
+                        <span>View as</span>
+                        <button type="button" data-role="devrel" class="on">Developer Advocate</button>
+                        <button type="button" data-role="fde">Forward Deployed Eng.</button>
+                        <button type="button" data-role="eng">AI / Software Eng.</button>
+                    </div>
+                    <div class="dv-cta">
+                        <a class="dv-btn p" id="dv-resume" href="devresume.pdf" target="_blank" rel="noopener">Download resume &darr;</a>
+                        <a class="dv-btn g" href="#works">See projects</a>
+                        <a class="dv-btn g" href="#contact">Say hello</a>
+                    </div>
+                </div>
             </div>
         </div>
         <a href="#about" class="home-scroll smoothscroll">
             <span class="home-scroll__text">Scroll Down</span>
             <span class="home-scroll__icon"></span>
         </a>
+    </section>
+
+    <section id="impact">
+        <div class="dv-wrap">
+            <p class="dv-eyebrow dv-rv">The short version</p>
+            <h2 class="dv-h2 dv-rv">Proof, not adjectives.</h2>
+            <p class="dv-lede dv-rv">
+                <span class="dv-role-copy" data-r="devrel">Founding Developer Advocate three times over: docs, sample apps, launches and communities that kept growing after the launch.</span>
+                <span class="dv-role-copy" data-r="fde">I sit between customers and engineering: scoping requirements, wiring integrations, and getting things working in production.</span>
+                <span class="dv-role-copy" data-r="eng">Engineer first. I build and evaluate LLM agents, GPU pipelines and backend systems, and I measure what I build.</span>
+            </p>
+            <div class="dv-stats">
+                <div class="dv-stat dv-rv" data-r="devrel fde"><b data-count="10" data-suffix="K+">10K+</b><span>GitHub stars in under a year for Hyperswitch, with no paid marketing</span></div>
+                <div class="dv-stat dv-rv" data-r="devrel"><b data-count="150" data-suffix="+">150+</b><span>open-source contributors onboarded</span></div>
+                <div class="dv-stat dv-rv" data-r="devrel"><b data-count="20" data-suffix="K+">20K+</b><span>developers in the DevScript community, across 11+ countries</span></div>
+                <div class="dv-stat dv-rv" data-r="devrel"><b data-count="110" data-suffix="+">110+</b><span>campus clubs in 6 countries running DevScript programs</span></div>
+                <div class="dv-stat dv-rv" data-r="fde"><b data-count="2">2</b><span>enterprise customers onboarded (Flowbird, Zurich)</span></div>
+                <div class="dv-stat dv-rv" data-r="eng fde"><b data-count="548" data-suffix="K">548K</b><span>events processed when stress-testing a multi-agent system with 142 automated tests</span></div>
+                <div class="dv-stat dv-rv" data-r="eng"><b data-count="0.92" data-dec="2">0.92</b><span>AUC predicting LLM agent success mid-run, across ~5,000 question-runs</span></div>
+                <div class="dv-stat dv-rv" data-r="devrel fde eng"><b data-count="6" data-suffix="+">6+</b><span>years across engineering, developer relations and community</span></div>
+            </div>
+
+            <div class="dv-bento">
+                <div class="dv-tile t-live dv-rv">
+                    <span class="dv-tag"><i class="dv-pulse"></i>Live from GitHub</span>
+                    <h3>Hyperswitch today</h3>
+                    <div class="dv-live-num" id="dv-stars">&hellip;</div>
+                    <p id="dv-live-sub">GitHub stars on juspay/hyperswitch. I was its first Developer Advocate and helped take it to 10K+ in year one; the growth since belongs to the whole team.</p>
+                    <div class="dv-chips" id="dv-live-chips"></div>
+                </div>
+                <div class="dv-tile t-now dv-rv">
+                    <span class="dv-tag">Right now</span>
+                    <h3>What I'm working on</h3>
+                    <ul>
+                        <li>Graduate research at RIT on evaluating and early-stopping LLM tree-search agents.</li>
+                        <li>Teaching assistant for Modern Cloud Computing and Machine Intelligence.</li>
+                        <li>Prototyping agent tooling: tool-call recording, permissions and developer-community health reports.</li>
+                    </ul>
+                </div>
+                <div class="dv-tile t-play dv-rv">
+                    <span class="dv-tag">How I do DevRel</span>
+                    <h3>Launch it. Onboard people. Keep it alive.</h3>
+                    <div class="dv-steps">
+                        <div><b>01</b><small>Launch: docs, sample apps and tutorials, then Product Hunt and Hacker News.</small></div>
+                        <div><b>02</b><small>Onboard: contributor guides and automation so the first PR is easy.</small></div>
+                        <div><b>03</b><small>Sustain: community programs, partners and feedback loops into product.</small></div>
+                    </div>
+                </div>
+                <div class="dv-tile t-stack dv-rv">
+                    <span class="dv-tag">Toolbox</span>
+                    <h3>What I build with</h3>
+                    <div class="dv-chips">
+                        <span>Python</span><span>JavaScript</span><span>Java</span><span>SQL</span><span>Rust</span><span>C/C++</span><span>LangGraph</span><span>MCP</span><span>vLLM</span><span>CUDA</span><span>PyTorch</span><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>GCP</span><span>Azure</span><span>PostgreSQL</span><span>OpenAPI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
     </section>
     <section id="about" class="s-about">
         <div class="row section-header" data-aos="fade-up">
@@ -1326,19 +1392,19 @@
                     aria-hidden="true"></i></a>
         </div>
     </section>
+    <div id="dv-pal" role="dialog" aria-modal="true" aria-label="Command palette">
+        <div class="dv-pbox">
+            <input id="dv-pin" type="text" placeholder="Jump to a section, open a resume, switch role..." autocomplete="off" spellcheck="false">
+            <div class="dv-plist" id="dv-plist"></div>
+            <div class="dv-pfoot"><span>&uarr;&darr; navigate</span><span>&crarr; select</span><span>esc close</span></div>
+        </div>
+    </div>
+    <div id="dv-toast"></div>
     <div id="preloader">
         <div id="loader"></div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/jquery@3.2.1/dist/jquery.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/aos@2.3.3/dist/aos.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.96.0/build/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.96.0/examples/js/renderers/CanvasRenderer.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/three@0.96.0/examples/js/renderers/Projector.js"></script>
-    <!-- MediaPipe Hands for gesture recognition -->
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-    <script src="js/gesture-control.js"></script>
     <script src="js/main.js"></script>
     <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
     <script src='https://cdnjs.cloudflare.com/ajax/libs/Swiper/4.3.5/js/swiper.min.js'></script>
@@ -1349,11 +1415,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const audio = document.getElementById('background-music');
             const toggleButton = document.getElementById('music-toggle');
-            const gestureToggle = document.getElementById('gesture-toggle');
-            const animationToggle = document.getElementById('animation-toggle');
-            const gestureStatus = document.getElementById('gesture-status');
             let isPlaying = false;
-            let gestureActive = false;
             
             // Show the toggle button
             toggleButton.style.display = 'block';
@@ -1380,86 +1442,15 @@
             // Add click event to toggle button
             toggleButton.addEventListener('click', toggleMusic);
             
-            // Gesture control toggle
-            gestureToggle.addEventListener('click', function() {
-                if (!window.GestureControl) {
-                    console.error('GestureControl module not loaded');
-                    return;
-                }
-                
-                gestureActive = !gestureActive;
-                
-                if (gestureActive) {
-                    gestureToggle.style.background = 'rgba(76, 175, 80, 0.9)';
-                    gestureToggle.textContent = '✋';
-                    gestureToggle.title = 'Disable Hand Gesture Control';
-                    
-                    // Start gesture tracking
-                    window.GestureControl.toggle();
-                    
-                    // Enable gesture mode in animation
-                    if (window.toggleGestureMode) {
-                        window.toggleGestureMode(true);
-                    }
-                } else {
-                    gestureToggle.style.background = 'rgba(0,0,0,0.7)';
-                    gestureToggle.textContent = '🤚';
-                    gestureToggle.title = 'Enable Hand Gesture Control';
-                    
-                    // Stop gesture tracking
-                    window.GestureControl.toggle();
-                    
-                    // Disable gesture mode in animation
-                    if (window.toggleGestureMode) {
-                        window.toggleGestureMode(false);
-                    }
-                }
-            });
-            
-            // Animation cycle toggle
-            animationToggle.addEventListener('click', function() {
-                if (window.cycleAnimation) {
-                    const newAnimation = window.cycleAnimation();
-                    
-                    // Visual feedback
-                    animationToggle.style.background = 'rgba(76, 175, 80, 0.9)';
-                    animationToggle.style.transform = 'rotate(360deg)';
-                    animationToggle.style.transition = 'transform 0.5s, background 0.3s';
-                    
-                    // Show animation name briefly
-                    const animationNames = {
-                        'convergence': '🎆 Convergence',
-                        'spiral-center': '🌪️ Spiral Center',
-                        'spiral': '🌀 Spiral Galaxy',
-                        'rain': '🌧️ Rain',
-                        'wave': '🌊 Wave',
-                        'ripple': '💫 Ripple',
-                        'zoom': '🔭 Zoom'
-                    };
-                    
-                    animationToggle.title = `Current: ${animationNames[newAnimation]}`;
-                    
-                    // Reset style after animation
-                    setTimeout(function() {
-                        animationToggle.style.background = 'rgba(0,0,0,0.7)';
-                        animationToggle.style.transform = 'rotate(0deg)';
-                    }, 500);
-                    
-                    console.log('Switched to:', newAnimation);
-                }
-            });
-            
             // Optional: Auto-play after user interaction (more respectful)
             // Uncomment the next line if you want music to start after first click anywhere
             // document.addEventListener('click', () => { if (!isPlaying) toggleMusic(); }, { once: true });
         });
     </script>
     
-    <!-- Scroll Particles System -->
-    <script src="js/scroll-particles.js"></script>
-    
     <!-- Terminal Easter Egg -->
     <script src="js/terminal.js"></script>
+    <script src="js/dev.js?v=1"></script>
 </body>
 
 </html>
